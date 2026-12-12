@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<title>Pretraga nekretnina</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="popup">
+  <header>
+    <b>🏠 Pretraga nekretnina</b>
+    <span class="sp"></span>
+    <button id="scan" class="btn">⟳ Proveri</button>
+    <button id="app" class="btn" title="Pretrage, filteri i svi rezultati">Otvori aplikaciju</button>
+  </header>
+  <div id="status" class="status"></div>
+  <nav>
+    <button data-tab="fresh" class="on">Novi</button>
+    <button data-tab="drops">Pojeftinili</button>
+    <button data-tab="starred">Praćeni</button>
+  </nav>
+  <main id="list"></main>
+  <script src="popup.js"></script>
+</body>
+</html>

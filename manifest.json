@@ -1,0 +1,18 @@
+{
+  "name": "Pretraga nekretnina — Pretraga i poređenje oglasa",
+  "short_name": "Pretraga nekretnina",
+  "description": "Stanovi, kuće, placevi i poslovni prostor sa Halo oglasa, 4zida, KP, Nekretnine.rs i City Expert: filteri, novi oglasi, istorija cene i isti oglas na više sajtova",
+  "lang": "sr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f5f6fb",
+  "theme_color": "#7c5cff",
+  "categories": ["lifestyle", "productivity", "utilities"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

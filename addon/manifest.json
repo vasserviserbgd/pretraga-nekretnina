@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Pretraga nekretnina",
+  "version": "2.2.1",
+  "description": "Prati oglase za stanove, kuće, placeve i poslovni prostor (Halo oglasi, 4zida, KP, Nekretnine.rs, City Expert i drugi): novi oglasi, istorija cene i isti oglas na više sajtova.",
+  "author": "zeljkoracunariborca",
+  "homepage_url": "https://pretraga-nekretnina.pages.dev/",
+  "permissions": ["storage", "alarms", "notifications", "unlimitedStorage"],
+  "host_permissions": ["https://*/*", "http://*/*"],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_title": "Pretraga nekretnina",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png" }
+  },
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.halooglasi.com/*", "https://halooglasi.com/*",
+        "https://www.kupujemprodajem.com/*", "https://kupujemprodajem.com/*",
+        "https://www.4zida.rs/*", "https://4zida.rs/*",
+        "https://www.nekretnine.rs/*", "https://nekretnine.rs/*",
+        "https://cityexpert.rs/*", "https://www.cityexpert.rs/*",
+        "https://www.nadjidom.com/*", "https://nadjidom.com/*"
+      ],
+      "js": ["extract.js", "sites.js", "content.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://pretraga-nekretnina.pages.dev/*", "http://localhost/*", "http://127.0.0.1/*"],
+      "js": ["bridge.js"],
+      "run_at": "document_start"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Verziju i potpisni ključ prosleđuje GitHub Actions (.github/workflows/aplikacije.yml)
+def env = System.getenv()
+
+android {
+    namespace 'rs.pretraga.nekretnine'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'rs.pretraga.nekretnine'
+        minSdk 24
+        targetSdk 34
+        versionCode((env.VERSION_CODE ?: '1') as int)
+        versionName env.VERSION_NAME ?: '1.0.0'
+    }
+
+    signingConfigs {
+        release {
+            storeFile file(env.KEYSTORE_FILE ?: 'release.jks')
+            storePassword env.KEYSTORE_PASSWORD
+            keyAlias env.KEY_ALIAS ?: 'pretraga'
+            keyPassword env.KEY_PASSWORD ?: env.KEYSTORE_PASSWORD
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    // Google prijava za Drive sinhronizaciju (sistemski prozor „Izaberi nalog“)
+    implementation 'com.google.android.gms:play-services-auth:21.3.0'
+}
