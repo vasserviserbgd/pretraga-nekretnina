@@ -1,0 +1,61 @@
+# Pravi Android aplikaciju (APK) za Pretragu nekretnina.
+# Pokreće se pri izmeni u folderu android/ (ili ručno: Actions → Run workflow)
+# i objavljuje novo izdanje sa fajlom PretragaNekretnina.apk — odatle ga aplikacija nudi za ažuriranje.
+name: APK
+
+on:
+  push:
+    branches: [main]
+    paths: ['android/**', '.github/workflows/apk.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apk
+  cancel-in-progress: true
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    env:
+      VERSION_CODE: ${{ github.run_number }}
+      VERSION_NAME: 1.0.${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+      - name: Potpisni ključ
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KS_B64" ] || [ -z "$KS_PASS" ]; then
+            echo "::error::Nedostaju tajne ANDROID_KEYSTORE_BASE64 i ANDROID_KEYSTORE_PASSWORD (Settings → Secrets and variables → Actions)."
+            exit 1
+          fi
+          echo "$KS_B64" | tr -d ' \r\n' | base64 -d > "$RUNNER_TEMP/release.jks"
+          echo "KEYSTORE_PASSWORD=$KS_PASS" >> "$GITHUB_ENV"
+          echo "KEYSTORE_FILE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+          echo "KEY_ALIAS=pretraga" >> "$GITHUB_ENV"
+      - name: Napravi APK
+        working-directory: android
+        run: |
+          set -o pipefail
+          if ! gradle assembleRelease --no-daemon 2>&1 | tee build.log; then
+            grep -E "error:|What went wrong|FAILURE" build.log | head -40 | while IFS= read -r l; do echo "::error::${l}"; done
+            exit 1
+          fi
+      - run: mkdir -p out && cp android/app/build/outputs/apk/release/app-release.apk out/PretragaNekretnina.apk
+      - name: Objavi izdanje
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v${VERSION_NAME}" out/PretragaNekretnina.apk --title "Pretraga nekretnina ${VERSION_NAME}" \
+            --notes "Android aplikacija Pretraga nekretnina, verzija ${VERSION_NAME}." --latest

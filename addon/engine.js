@@ -9,7 +9,7 @@
   function create(P) {
   const X = root.AtmosExtract;
   const S = root.AtmosSites;
-  const APP_URL = P.appUrl || 'https://pretraga-nekretnina.pages.dev/';
+  const APP_URL = P.appUrl || 'https://vasserviserbgd.github.io/pretraga-nekretnina/';
   const VERSION = P.version || '0';
   const DEFAULT_SETTINGS = { intervalMin: 30, notify: true, notifyEvery: 0, quiet: false, sitesOff: [] };
   const DETAIL_PER_RUN = P.detailPerRun || 12;

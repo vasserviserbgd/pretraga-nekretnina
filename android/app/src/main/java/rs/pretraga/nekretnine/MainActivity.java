@@ -53,7 +53,7 @@ import java.util.concurrent.Executors;
  */
 public class MainActivity extends Activity {
 
-    static final String HOME = "https://pretraga-nekretnina.pages.dev/";
+    static final String HOME = "https://vasserviserbgd.github.io/pretraga-nekretnina/";
     static final String START = HOME + "index.html?app=android";
     static final int FILE_REQ = 7;
     static final int AUTH_REQ = 8;

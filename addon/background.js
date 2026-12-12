@@ -1,6 +1,6 @@
 /* Pretraga nekretnina – dodatak: pokreće motor pretrage (engine.js) u pregledaču */
 importScripts('extract.js', 'sites.js', 'mesta.js', 'engine.js');
-const APP_URL = 'https://pretraga-nekretnina.pages.dev/';
+const APP_URL = 'https://vasserviserbgd.github.io/pretraga-nekretnina/';
 const VERSION = chrome.runtime.getManifest().version;
 
 const E = self.AtmosEngine.create({

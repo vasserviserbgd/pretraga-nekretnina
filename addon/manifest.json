@@ -4,7 +4,7 @@
   "version": "2.2.1",
   "description": "Prati oglase za stanove, kuće, placeve i poslovni prostor (Halo oglasi, 4zida, KP, Nekretnine.rs, City Expert i drugi): novi oglasi, istorija cene i isti oglas na više sajtova.",
   "author": "zeljkoracunariborca",
-  "homepage_url": "https://pretraga-nekretnina.pages.dev/",
+  "homepage_url": "https://vasserviserbgd.github.io/pretraga-nekretnina/",
   "permissions": ["storage", "alarms", "notifications", "unlimitedStorage"],
   "host_permissions": ["https://*/*", "http://*/*"],
   "background": { "service_worker": "background.js" },
@@ -28,7 +28,7 @@
       "run_at": "document_idle"
     },
     {
-      "matches": ["https://pretraga-nekretnina.pages.dev/*", "http://localhost/*", "http://127.0.0.1/*"],
+      "matches": ["https://vasserviserbgd.github.io/pretraga-nekretnina/*", "http://localhost/*", "http://127.0.0.1/*"],
       "js": ["bridge.js"],
       "run_at": "document_start"
     }
